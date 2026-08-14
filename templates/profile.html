@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mon profil</h1>
+<p>Nom d'utilisateur : {{ user['username'] }}</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Email</label>
+  <input type="email" name="email" value="{{ user['email'] }}" required>
+  <button type="submit">Mettre a jour</button>
+</form>
+{% endblock %}

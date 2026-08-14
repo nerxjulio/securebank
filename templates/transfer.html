@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Faire un virement</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Compte source</label>
+  <select name="from_account_id" required>
+    {% for acc in accounts %}
+    <option value="{{ acc['id'] }}">
+      {{ 'Compte courant' if acc['account_type'] == 'checking' else 'Compte epargne' }}
+      — {{ acc['account_number'] }} ({{ "%.2f"|format(acc['balance_cents'] / 100) }} EUR)
+    </option>
+    {% endfor %}
+  </select>
+
+  <label>Numero de compte destinataire</label>
+  <input type="text" name="to_account_number" required maxlength="10" pattern="[0-9]{10}">
+
+  <label>Montant (EUR)</label>
+  <input type="number" name="amount" step="0.01" min="0.01" required>
+
+  <label>Memo (optionnel)</label>
+  <input type="text" name="memo" maxlength="200">
+
+  <button type="submit">Envoyer</button>
+</form>
+{% endblock %}

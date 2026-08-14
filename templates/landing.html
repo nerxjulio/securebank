@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+  <h1>Bienvenue chez SecureBank</h1>
+  <p>Gerez vos comptes, faites des virements, suivez vos operations.</p>
+  <a href="{{ url_for('login') }}" class="btn">Se connecter</a>
+  <a href="{{ url_for('register') }}" class="btn btn-outline">Ouvrir un compte</a>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Bonjour {{ user['username'] }}</h1>
+<h2>Mes comptes</h2>
+<div class="accounts-grid">
+  {% for acc in accounts %}
+  <a href="{{ url_for('account_detail', account_id=acc['id']) }}" class="account-card">
+    <h2>{{ 'Compte courant' if acc['account_type'] == 'checking' else 'Compte epargne' }}</h2>
+    <p class="account-number">N&deg; {{ acc['account_number'] }}</p>
+    <p class="balance">{{ "%.2f"|format(acc['balance_cents'] / 100) }} EUR</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

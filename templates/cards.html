@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mes cartes</h1>
+<div class="accounts-grid">
+  {% for c in cards %}
+  <div class="account-card">
+    <h2>{{ 'Compte courant' if c['account_type'] == 'checking' else 'Compte epargne' }}</h2>
+    <p class="account-number">{{ c['card_number'] | mask_card }}</p>
+    <p class="account-number">Expire {{ c['expiry'] }}</p>
+    <p class="{{ 'credit' if c['status'] == 'active' else 'debit' }}">
+      {{ 'Active' if c['status'] == 'active' else 'Bloquee' }}
+    </p>
+    <form method="post" action="{{ url_for('toggle_card', card_id=c['id']) }}" style="box-shadow:none; padding:0; background:none; margin-top:10px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">{{ 'Bloquer' if c['status'] == 'active' else 'Reactiver' }}</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Beneficiaires enregistres</h1>
+
+<table>
+  <tr><th>Nom</th><th>Numero de compte</th><th></th></tr>
+  {% for b in beneficiaries %}
+  <tr>
+    <td>{{ b['label'] }}</td>
+    <td>{{ b['account_number'] }}</td>
+    <td>
+      <form method="post" action="{{ url_for('delete_beneficiary', beneficiary_id=b['id']) }}" style="display:inline; box-shadow:none; padding:0; background:none;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn-small">Supprimer</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="3">Aucun beneficiaire enregistre</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Ajouter un beneficiaire</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nom</label>
+  <input type="text" name="label" required maxlength="80">
+  <label>Numero de compte</label>
+  <input type="text" name="account_number" required maxlength="10" pattern="[0-9]{10}">
+  <button type="submit">Ajouter</button>
+</form>
+{% endblock %}

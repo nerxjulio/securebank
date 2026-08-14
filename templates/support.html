@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Assistance client</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Sujet</label>
+  <input type="text" name="subject" required maxlength="150">
+  <label>Message</label>
+  <textarea name="message" required maxlength="2000"></textarea>
+  <button type="submit">Envoyer</button>
+</form>
+{% endblock %}

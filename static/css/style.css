@@ -1,0 +1,26 @@
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #eef1f5; color: #1a1a2e; }
+nav { display: flex; align-items: center; gap: 20px; background: #0b2545; padding: 16px 28px; }
+nav .brand { color: #fff; font-weight: bold; text-decoration: none; font-size: 1.3em; letter-spacing: 0.5px; }
+nav .nav-links { margin-left: auto; display: flex; gap: 18px; }
+nav a { color: #c9d6e8; text-decoration: none; font-size: 0.95em; }
+nav a:hover { color: #fff; }
+main { max-width: 900px; margin: 30px auto; padding: 0 16px; }
+.hero { text-align: center; padding: 60px 20px; }
+.btn { display: inline-block; padding: 10px 22px; margin: 8px; background: #0b2545; color: #fff; text-decoration: none; border-radius: 4px; }
+.btn-outline { background: transparent; color: #0b2545; border: 1px solid #0b2545; }
+form { display: flex; flex-direction: column; gap: 10px; max-width: 420px; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+input, select, textarea, button { padding: 10px; font-size: 1em; border: 1px solid #cfd8e3; border-radius: 4px; }
+button { background: #0b2545; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+.accounts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.account-card { background: #fff; padding: 20px; border-radius: 8px; text-decoration: none; color: #1a1a2e; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.account-card h2 { margin: 0 0 6px 0; font-size: 1.1em; color: #0b2545; }
+.account-number { color: #667; font-size: 0.9em; }
+.balance { font-size: 1.6em; font-weight: bold; margin-top: 10px; }
+.balance-large { font-size: 2.2em; font-weight: bold; color: #0b2545; }
+table { width: 100%; border-collapse: collapse; margin-top: 16px; background: #fff; }
+th, td { border: 1px solid #dfe6ee; padding: 10px; text-align: left; font-size: 0.9em; }
+.credit { color: #1a7a3c; font-weight: bold; }
+.debit { color: #a3212e; font-weight: bold; }
+.flashes { background: #fff3cd; padding: 10px; border-radius: 4px; list-style: none; max-width: 420px; }
+footer { text-align: center; padding: 24px; color: #889; font-size: 0.85em; }
+.btn-small { padding: 4px 10px; font-size: 0.85em; background: #a3212e; color: #fff; border: none; border-radius: 4px; cursor: pointer; }

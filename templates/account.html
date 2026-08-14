@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ 'Compte courant' if account['account_type'] == 'checking' else 'Compte epargne' }}</h1>
+<p class="account-number">N&deg; {{ account['account_number'] }}</p>
+<p class="balance-large">{{ "%.2f"|format(account['balance_cents'] / 100) }} EUR</p>
+<a href="{{ url_for('account_statement', account_id=account['id']) }}" class="btn btn-outline">Telecharger le releve (CSV)</a>
+
+<h2>Historique des operations</h2>
+<table>
+  <tr><th>Date</th><th>Type</th><th>Detail</th><th>Montant</th></tr>
+  {% for t in transactions %}
+  <tr>
+    <td>{{ t['created_at'][:16] }}</td>
+    {% if t['to_account_id'] == account['id'] %}
+      <td>Credit</td>
+      <td>De {{ t['from_number'] }} — {{ t['memo'] }}</td>
+      <td class="credit">+{{ "%.2f"|format(t['amount_cents'] / 100) }} EUR</td>
+    {% else %}
+      <td>Debit</td>
+      <td>Vers {{ t['to_number'] }} — {{ t['memo'] }}</td>
+      <td class="debit">-{{ "%.2f"|format(t['amount_cents'] / 100) }} EUR</td>
+    {% endif %}
+  </tr>
+  {% else %}
+  <tr><td colspan="4">Aucune operation</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

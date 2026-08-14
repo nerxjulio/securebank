@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Virements permanents</h1>
+
+<table>
+  <tr><th>Compte source</th><th>Vers</th><th>Montant</th><th>Frequence</th><th>Statut</th><th></th></tr>
+  {% for o in orders %}
+  <tr>
+    <td>{{ o['from_number'] }}</td>
+    <td>{{ o['to_account_number'] }}</td>
+    <td>{{ "%.2f"|format(o['amount_cents'] / 100) }} EUR</td>
+    <td>{{ 'Mensuel' if o['frequency'] == 'monthly' else 'Hebdomadaire' }}</td>
+    <td>{{ 'Actif' if o['active'] else 'Annule' }}</td>
+    <td>
+      {% if o['active'] %}
+      <form method="post" action="{{ url_for('cancel_standing_order', order_id=o['id']) }}" style="display:inline; box-shadow:none; padding:0; background:none;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn-small">Annuler</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Aucun virement permanent</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Creer un virement permanent</h2>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Compte source</label>
+  <select name="from_account_id" required>
+    {% for acc in accounts %}
+    <option value="{{ acc['id'] }}">
+      {{ 'Compte courant' if acc['account_type'] == 'checking' else 'Compte epargne' }} — {{ acc['account_number'] }}
+    </option>
+    {% endfor %}
+  </select>
+  <label>Numero de compte destinataire</label>
+  <input type="text" name="to_account_number" required maxlength="10" pattern="[0-9]{10}">
+  <label>Montant (EUR)</label>
+  <input type="number" name="amount" step="0.01" min="0.01" required>
+  <label>Frequence</label>
+  <select name="frequency">
+    <option value="monthly">Mensuel</option>
+    <option value="weekly">Hebdomadaire</option>
+  </select>
+  <label>Memo (optionnel)</label>
+  <input type="text" name="memo" maxlength="200">
+  <button type="submit">Creer</button>
+</form>
+{% endblock %}

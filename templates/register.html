@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ouvrir un compte</h1>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nom d'utilisateur</label>
+  <input type="text" name="username" required>
+  <label>Email</label>
+  <input type="email" name="email" required>
+  <label>Mot de passe (8 caracteres minimum)</label>
+  <input type="password" name="password" required minlength="8">
+  <button type="submit">Creer mon compte</button>
+</form>
+{% endblock %}

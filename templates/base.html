@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}SecureBank{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}" class="brand">SecureBank</a>
+    <div class="nav-links">
+      {% if user %}
+        <a href="{{ url_for('index') }}">Comptes</a>
+        <a href="{{ url_for('transfer') }}">Virement</a>
+        <a href="{{ url_for('standing_orders') }}">Virements permanents</a>
+        <a href="{{ url_for('beneficiaries') }}">Beneficiaires</a>
+        <a href="{{ url_for('cards') }}">Cartes</a>
+        <a href="{{ url_for('support') }}">Assistance</a>
+        <a href="{{ url_for('profile') }}">{{ user['username'] }}</a>
+        <a href="{{ url_for('logout') }}">Deconnexion</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Connexion</a>
+        <a href="{{ url_for('register') }}">Ouvrir un compte</a>
+      {% endif %}
+    </div>
+  </nav>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flashes">
+        {% for m in messages %}
+          <li>{{ m }}</li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>&copy; 2026 SecureBank — site de demonstration, aucune vraie transaction financiere</p>
+  </footer>
+</body>
+</html>
